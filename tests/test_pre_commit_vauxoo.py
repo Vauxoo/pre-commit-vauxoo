@@ -873,6 +873,10 @@ class TestPreCommitVauxoo:
         assert f"--config={CFG_SUBFOLDER}/.eslintrc-security.config.mjs" in hook["args"]
         # The dependencies of a hook replace the ones of the repo, so eslint must move with the rev
         assert f"eslint@{repo['rev'].lstrip('v')}" in hook["additional_dependencies"]
+        # The folders that are not installed in production only add noise to a security check
+        for skipped in ("tests/", "migrations/", "test_staging/"):
+            assert re.search(hook["exclude"], f"module/{skipped}tour.test.js"), skipped
+        assert not re.search(hook["exclude"], "module/static/src/app.js")
 
     def test_disable_ruff_checks(self, caplog):
         if (
