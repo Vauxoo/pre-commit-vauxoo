@@ -40,3 +40,25 @@ repos:
         args:
           - --config=.config/.ruff-experimental.toml
           - --exit-zero
+  - repo: https://github.com/semgrep/semgrep
+    rev: v1.176.0
+    hooks:
+      - id: semgrep
+        name: semgrep GitLab SAST rules EXPERIMENTAL checks (Won't affect CI status)!
+        description: >-
+          The same rules the semgrep-sast job of GitLab runs, so a finding shows up before the pipeline.
+        verbose: True  # it exits zero, so its output only shows when verbose
+        types_or: [python, javascript, yaml]
+        # The default exclusions of the GitLab job (spec, test, tests, tmp), plus the folders
+        # the Vauxoo projects add to SAST_EXCLUDED_PATHS. A directory scan skips node_modules and
+        # minified files by itself, but files given one by one are always scanned
+        exclude: (^|/)(spec|tests?|tmp|test_staging|migrations|node_modules)/|\.min\.js$
+        # Each process would load the 175 rules again and start its own workers
+        require_serial: true
+        args:
+          - --config=.config/.semgrep-gitlab-sast.yml
+          - --metrics=off
+          - --disable-version-check
+          - --no-rewrite-rule-ids
+          - --quiet
+          - --timeout=5
