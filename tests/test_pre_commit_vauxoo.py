@@ -715,6 +715,53 @@ class TestPreCommitVauxoo:
         else:
             assert "vx-check-commit-log" in optional_content
 
+    def test_semgrep_gitlab_sast_hook_is_experimental(self):
+        """The GitLab SAST rules are an experimental check: reported, never gating a build"""
+        self.runner.invoke(main, ["--only-cp-cfg"])
+        cfg_subfolder = Path(self.tmp_dir) / CFG_SUBFOLDER
+        optional_content = (cfg_subfolder / ".pre-commit-config-optional.yaml").read_text(encoding="utf-8")
+        mandatory_content = (cfg_subfolder / ".pre-commit-config.yaml").read_text(encoding="utf-8")
+
+        # Like the other experimental checks, it only exists in the ruff tier
+        assert ("https://github.com/semgrep/semgrep" in optional_content) is self.uses_ruff()
+        assert ("--config=.config/.semgrep-gitlab-sast.yml" in optional_content) is self.uses_ruff()
+        assert "semgrep" not in mandatory_content
+        # The rules travel with the hook that reads them
+        assert (cfg_subfolder / ".semgrep-gitlab-sast.yml").is_file() is self.uses_ruff()
+        if self.uses_ruff():
+            rules = load((cfg_subfolder / ".semgrep-gitlab-sast.yml").read_text(encoding="utf-8"), Loader=Loader)[
+                "rules"
+            ]
+            assert len({rule["id"] for rule in rules}) == len(rules), "A rule id repeated would be dropped by semgrep"
+
+    def test_semgrep_gitlab_sast_reports_the_regex_dos(self):
+        """The finding the semgrep-sast job of GitLab reports on a vauxoo project"""
+        if not shutil.which("semgrep"):
+            pytest.skip("semgrep is not installed")
+        if not self.uses_ruff():
+            pytest.skip("The hook and its rules only exist in the ruff tier")
+        self.runner.invoke(main, ["--only-cp-cfg"])
+        source = Path(self.tmp_dir) / "validation.js"
+        source.write_text(
+            "function check(req, res) {\n    return /^\\d+$/.test(req.query.month);\n}\n",
+            encoding="utf-8",
+        )
+        result = subprocess.run(
+            [
+                shutil.which("semgrep"),
+                "--quiet",
+                "--metrics=off",
+                "--no-rewrite-rule-ids",
+                "--config",
+                str(Path(self.tmp_dir) / CFG_SUBFOLDER / ".semgrep-gitlab-sast.yml"),
+                str(source),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert "nodejs_scan.javascript-dos-rule-regex_dos" in result.stdout
+
     def test_check_commit_messages_since_version_passes_without_version(self):
         assert check_commit_messages_since_version(repo_root=self.tmp_dir, version="") is True
 
