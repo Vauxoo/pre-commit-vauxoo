@@ -852,6 +852,28 @@ class TestPreCommitVauxoo:
                 f"{hook['id']} should read the generated .oca_hooks.cfg to honor the disabled checks"
             )
 
+    def test_eslint_security_config(self):
+        """The experimental eslint-plugin-security hook is only offered with ruff and keeps its eslint pinned"""
+        self.runner.invoke(main, ["--only-cp-cfg"])
+        cfg_dir = Path(self.tmp_dir) / CFG_SUBFOLDER
+        with (cfg_dir / ".pre-commit-config-optional.yaml").open() as config_fd:
+            config = load(config_fd, Loader)
+        hooks = [
+            (repo, hook)
+            for repo in config["repos"]
+            for hook in repo["hooks"]
+            if hook["id"] == "eslint" and "eslint-plugin-security" in hook.get("name", "")
+        ]
+        if not self.uses_ruff():
+            assert not hooks, "eslint-plugin-security is only configured for the ruff variant"
+            return
+        assert len(hooks) == 1, "Expected one eslint-plugin-security hook in the optional configuration"
+        repo, hook = hooks[0]
+        assert (cfg_dir / ".eslintrc-security.config.mjs").is_file()
+        assert f"--config={CFG_SUBFOLDER}/.eslintrc-security.config.mjs" in hook["args"]
+        # The dependencies of a hook replace the ones of the repo, so eslint must move with the rev
+        assert f"eslint@{repo['rev'].lstrip('v')}" in hook["additional_dependencies"]
+
     def test_disable_ruff_checks(self, caplog):
         if (
             parse_matrix_compatibility(os.environ.get("LINT_COMPATIBILITY_VERSION"), verbose=False)[
