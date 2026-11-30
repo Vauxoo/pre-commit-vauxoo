@@ -68,6 +68,9 @@ repos:
       - id: eslint
         name: eslint-plugin-security EXPERIMENTAL checks (Won't affect CI status)!
         verbose: True  # warnings are only printed with verbose
+        # Tests, migrations and the test_staging tours are not installed in production, so a
+        # security warning there is noise (the same folders the semgrep hook above skips)
+        exclude: (^|/)(tests?|migrations|test_staging)/
         # The dependencies listed here replace the ones of the hook, so eslint goes in too
         additional_dependencies:
           - eslint@10.8.1
