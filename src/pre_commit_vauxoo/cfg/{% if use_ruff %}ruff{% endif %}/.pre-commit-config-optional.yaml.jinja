@@ -41,7 +41,7 @@ repos:
           - --config=.config/.ruff-experimental.toml
           - --exit-zero
   - repo: https://github.com/semgrep/semgrep
-    rev: v1.176.0
+    rev: v1.187.0
     hooks:
       - id: semgrep
         name: semgrep GitLab SAST rules EXPERIMENTAL checks (Won't affect CI status)!
@@ -63,7 +63,7 @@ repos:
           - --quiet
           - --timeout=5
   - repo: https://github.com/pre-commit/mirrors-eslint
-    rev: v10.8.1
+    rev: v10.16.0
     hooks:
       - id: eslint
         name: eslint-plugin-security EXPERIMENTAL checks (Won't affect CI status)!
@@ -73,7 +73,7 @@ repos:
         exclude: (^|/)(tests?|migrations|test_staging)/
         # The dependencies listed here replace the ones of the hook, so eslint goes in too
         additional_dependencies:
-          - eslint@10.8.1
+          - eslint@10.16.0
           - eslint-plugin-security@4.2.1
         args:
           - --config=.config/.eslintrc-security.config.mjs
