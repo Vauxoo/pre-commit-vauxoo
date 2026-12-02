@@ -44,7 +44,7 @@ repos:
       - id: flake8
         name: flake8 + bugbear checks
 {%- if flake8_matrix_value >= 20 %}
-        additional_dependencies: ["flake8-bugbear==26.11.22"]
+        additional_dependencies: ["flake8-bugbear==26.10.27"]
 {%- else %}
         additional_dependencies: ["flake8-bugbear==23.9.16"]
 {%- endif %}
