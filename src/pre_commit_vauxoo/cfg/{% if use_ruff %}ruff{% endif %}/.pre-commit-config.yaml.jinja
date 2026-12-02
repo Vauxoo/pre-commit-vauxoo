@@ -36,7 +36,7 @@ repos:
           - --config=.config/.ruff.toml
   - repo: https://github.com/PyCQA/flake8
 {%- if flake8_matrix_value >= 20 %}
-    rev: 7.3.0
+    rev: 7.5.0
 {%- else %}
     rev: 6.1.0
 {%- endif %}
@@ -44,7 +44,7 @@ repos:
       - id: flake8
         name: flake8 + bugbear checks
 {%- if flake8_matrix_value >= 20 %}
-        additional_dependencies: ["flake8-bugbear==25.11.29"]
+        additional_dependencies: ["flake8-bugbear==26.10.27"]
 {%- else %}
         additional_dependencies: ["flake8-bugbear==23.9.16"]
 {%- endif %}
@@ -52,7 +52,7 @@ repos:
           - --config=.config/.flake8
   - repo: https://github.com/OCA/pylint-odoo
 {%- if pylint_matrix_value >= 20 %}
-    rev: v10.0.11{# b2v-pylint #}
+    rev: 48ae9f87049af70e99e15656bcfd7204d2a59001  # TEMPORARY: OCA/pylint-odoo#592 (pylint 4.1), replace with the next release tag
 {%- else %}
     rev: v9.3.24
 {%- endif %}
@@ -86,7 +86,7 @@ repos:
         args:
           - --config=.config/doc8.ini
   - repo: https://github.com/pre-commit/mirrors-eslint
-    rev: v10.8.1
+    rev: v10.16.0
     hooks:
       - id: eslint
         name: javascript mandatory checks
