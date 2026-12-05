@@ -140,9 +140,22 @@ jobs:
       if: startsWith(github.ref, 'refs/tags') && contains(matrix.tox_env, 'build')
       run: |
         ls -lah dist/*
-        python -m twine upload --verbose -u __token__ -p ${{ secrets.PYPI_API_TOKEN }} --repository-url https://upload.pypi.org/legacy/ dist/*
+        # --skip-existing: a re-run of this job (e.g. after the dockerv trigger below failed) must not fail with
+        # "400 Bad Request" because the files were already uploaded by the first attempt
+        python -m twine upload --verbose --skip-existing -u __token__ -p ${{ secrets.PYPI_API_TOKEN }} --repository-url https://upload.pypi.org/legacy/ dist/*
+    # Separate step so a failure to reach git.vauxoo.com is not reported as a failed PyPI publish.
+    # The GitHub runners sometimes cannot connect to git.vauxoo.com (curl error 28 after ~133s), and the
+    # previous one-shot "curl" neither retried nor failed on an HTTP error status
+    - name: Trigger the dockerv image build
+      if: startsWith(github.ref, 'refs/tags') && contains(matrix.tox_env, 'build')
+      run: |
+        # Give PyPI time to serve the release that the dockerv build is going to install
         sleep 300
-        curl -X POST -F token=${{ secrets.TRIGGER_TOKEN_DOCKERV }} -F ref=master https://git.vauxoo.com/api/v4/projects/443/trigger/pipeline
+        curl --silent --show-error --fail-with-body \
+          --connect-timeout 30 --max-time 120 \
+          --retry 10 --retry-all-errors --retry-delay 60 \
+          -X POST -F token=${{ secrets.TRIGGER_TOKEN_DOCKERV }} -F ref=master \
+          https://git.vauxoo.com/api/v4/projects/443/trigger/pipeline
     # TODO: Add GITHUB_RUN_ID.GITHUB_RUN_ATTEMPT.GITHUB_RUN_NUMBER to bumpversion to avoid duplicating upload versions or even the git sha
     # For now, feel free to uncomment this line of code to test things related to upload to pypi (test)
     # - name: TestPyPI publish package
