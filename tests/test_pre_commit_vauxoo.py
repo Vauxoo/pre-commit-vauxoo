@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import logging
 import os
 import posixpath
@@ -761,6 +762,58 @@ class TestPreCommitVauxoo:
             check=False,
         )
         assert "nodejs_scan.javascript-dos-rule-regex_dos" in result.stdout
+
+    def test_semgrep_odoo_rules_travel_with_the_hook(self):
+        """The Odoo rules are a file of their own, read by the same experimental semgrep hook"""
+        self.runner.invoke(main, ["--only-cp-cfg"])
+        cfg_subfolder = Path(self.tmp_dir) / CFG_SUBFOLDER
+        optional_content = (cfg_subfolder / ".pre-commit-config-optional.yaml").read_text(encoding="utf-8")
+
+        assert ("--config=.config/.semgrep-odoo.yml" in optional_content) is self.uses_ruff()
+        assert (cfg_subfolder / ".semgrep-odoo.yml").is_file() is self.uses_ruff()
+        if self.uses_ruff():
+            rules = load((cfg_subfolder / ".semgrep-odoo.yml").read_text(encoding="utf-8"), Loader=Loader)["rules"]
+            assert [rule["id"] for rule in rules] == ["odoo.mass-assignment-request-dict"]
+
+    def test_semgrep_odoo_mass_assignment_request_dict(self):
+        """A dictionary of the request given whole to create or write is reported, a filtered one is not"""
+        if not shutil.which("semgrep"):
+            pytest.skip("semgrep is not installed")
+        if not self.uses_ruff():
+            pytest.skip("The hook and its rules only exist in the ruff tier")
+        self.runner.invoke(main, ["--only-cp-cfg"])
+        controllers_dir = Path(self.tmp_dir) / "my_module" / "controllers"
+        controllers_dir.mkdir(parents=True)
+        source = controllers_dir / "main.py"
+        shutil.copy(TEST_PATH / "data_ruff" / "semgrep_odoo_mass_assignment_use_cases.txt", source)
+        source_lines = source.read_text(encoding="utf-8").splitlines()
+        expected_marked = {
+            number + 2 for number, line in enumerate(source_lines) if line.strip().startswith("# ruleid:")
+        }
+        expected_clean = {number + 2 for number, line in enumerate(source_lines) if line.strip().startswith("# ok:")}
+        result = subprocess.run(
+            [
+                shutil.which("semgrep"),
+                "--quiet",
+                "--metrics=off",
+                "--disable-version-check",
+                "--no-rewrite-rule-ids",
+                "--json",
+                "--config",
+                str(Path(self.tmp_dir) / CFG_SUBFOLDER / ".semgrep-odoo.yml"),
+                str(source),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        findings = json.loads(result.stdout)["results"]
+        assert {finding["check_id"] for finding in findings} == {"odoo.mass-assignment-request-dict"}
+        marked = {finding["end"]["line"] for finding in findings}
+        assert expected_marked
+        assert expected_clean
+        assert expected_marked == marked
+        assert not expected_clean & marked
 
     def test_check_commit_messages_since_version_passes_without_version(self):
         assert check_commit_messages_since_version(repo_root=self.tmp_dir, version="") is True

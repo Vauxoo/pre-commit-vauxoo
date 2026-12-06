@@ -1,0 +1,344 @@
+rules:
+- id: odoo.mass-assignment-request-dict
+  languages:
+  - python
+  message: >-
+    A dictionary taken from the request is passed whole to `create` or `write`, so the caller chooses which fields are set
+    (owner, partner, state, amounts). Build the values with the fields of the form only: filter the request with an explicit
+    list (`{key: value for key, value in post.items() if key in FORM_FIELDS}`), or refuse any key outside the list with a
+    `ValidationError` that names it.
+  metadata:
+    cwe: CWE-915
+    category: security
+    shortDescription: Improperly controlled modification of dynamically-determined object attributes
+    owasp:
+    - A5:2017-Broken Access Control
+    - A01:2021-Broken Access Control
+    - A01:2025-Broken Access Control
+    security-severity: High
+    primary_identifier: odoo.mass-assignment-request-dict
+    secondary_identifiers:
+    - name: Odoo rule ID mass-assignment-request-dict
+      type: odoo_rule_id
+      value: mass-assignment-request-dict
+  severity: WARNING
+  paths:
+    include:
+    - '**/controllers/**'
+  patterns:
+  - pattern-either:
+    - patterns:
+      - pattern-inside: "@$DEC(...)\ndef $F(self, ..., **$D):\n    ...\n"
+      - metavariable-regex:
+          metavariable: $DEC
+          regex: ^(http\.route|route)$
+    - patterns:
+      - pattern-inside: "@$DEC(...)\ndef $F(self, ..., $D: $T, ...):\n    ...\n"
+      - metavariable-regex:
+          metavariable: $DEC
+          regex: ^(http\.route|route)$
+      - metavariable-regex:
+          metavariable: $T
+          regex: ^(dict|Dict|list|List)(\[.*\])?$
+    - patterns:
+      - pattern-inside: "@$DEC(...)\ndef $F(self, ..., $D, ...):\n    ...\n"
+      - metavariable-regex:
+          metavariable: $DEC
+          regex: ^(http\.route|route)$
+      - metavariable-regex:
+          metavariable: $D
+          regex: ^(post|kw|kwargs|params|payload|data|vals|values)$
+    - patterns:
+      - pattern-inside: "def $F(self, ..., **$D):\n    ...\n"
+    - patterns:
+      - pattern-inside: "def $F(self, ..., $D: $T, ...):\n    ...\n"
+      - metavariable-regex:
+          metavariable: $T
+          regex: ^(dict|Dict|list|List)(\[.*\])?$
+    - patterns:
+      - pattern-inside: "def $F(self, ..., $D, ...):\n    ...\n"
+      - metavariable-regex:
+          metavariable: $D
+          regex: ^(post|kw|kwargs|params|payload)$
+  - pattern-either:
+    - patterns:
+      - pattern: $R.$OP($DD)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+    - patterns:
+      - pattern: $R.$OP({**$DD, ...})
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+    - patterns:
+      - pattern-inside: '$V = $DD
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+    - patterns:
+      - pattern-inside: '$V = dict($DD)
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+    - patterns:
+      - pattern-inside: '$V = dict($DD, ...)
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+    - patterns:
+      - pattern-inside: '$V = {**$DD}
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+    - patterns:
+      - pattern-inside: '$V = {**$DD, ...}
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+    - patterns:
+      - pattern-inside: '$V = $DD.copy()
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+    - patterns:
+      - pattern-inside: '$V = $DD.get(...)
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+    - patterns:
+      - pattern-inside: '$V = $DD.pop(...)
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+    - patterns:
+      - pattern-inside: '$V = $DD[...]
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+    - patterns:
+      - pattern-inside: '$V = [$E for $I in $DD.values()]
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+      - metavariable-regex:
+          metavariable: $E
+          regex: ^(?s)(?!.*\b_?(check|validate|ensure|refuse|assert|reject)_).*$
+    - patterns:
+      - pattern-inside: '$V = [$E for $I in $DD]
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+      - metavariable-regex:
+          metavariable: $E
+          regex: ^(?s)(?!.*\b_?(check|validate|ensure|refuse|assert|reject)_).*$
+    - patterns:
+      - pattern-inside: '$V = [$E for $I in $DD.items()]
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+      - metavariable-regex:
+          metavariable: $E
+          regex: ^(?s)(?!.*\b_?(check|validate|ensure|refuse|assert|reject)_).*$
+    - patterns:
+      - pattern-inside: '$V = {$KE: $X for $K, $X in $DD.items()}
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+    - patterns:
+      - pattern-inside: '$V = [$E for $I in $DD if $C]
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+      - metavariable-regex:
+          metavariable: $E
+          regex: ^(?s)(?!.*\b_?(check|validate|ensure|refuse|assert|reject)_).*$
+      - metavariable-regex:
+          metavariable: $C
+          regex: ^(?s)(?!.*(?<!not )\bin\b).*$
+    - patterns:
+      - pattern-inside: '$V = [$E for $I in $DD.values() if $C]
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+      - metavariable-regex:
+          metavariable: $E
+          regex: ^(?s)(?!.*\b_?(check|validate|ensure|refuse|assert|reject)_).*$
+      - metavariable-regex:
+          metavariable: $C
+          regex: ^(?s)(?!.*(?<!not )\bin\b).*$
+    - patterns:
+      - pattern-inside: '$V = [$E for $I in $DD.items() if $C]
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+      - metavariable-regex:
+          metavariable: $E
+          regex: ^(?s)(?!.*\b_?(check|validate|ensure|refuse|assert|reject)_).*$
+      - metavariable-regex:
+          metavariable: $C
+          regex: ^(?s)(?!.*(?<!not )\bin\b).*$
+    - patterns:
+      - pattern-inside: '$V = {$KE: $X for $K, $X in $DD.items() if $C}
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+      - metavariable-regex:
+          metavariable: $C
+          regex: ^(?s)(?!.*(?<!not )\bin\b).*$
+    - patterns:
+      - pattern-inside: '$V = $S.$M(..., $DD, ...)
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+      - metavariable-regex:
+          metavariable: $M
+          regex: ^(?!_?(check|validate|ensure|refuse|assert|reject)_).*
+    - patterns:
+      - pattern-inside: '$V = $S.$M(..., $S2.$M2(..., $DD, ...), ...)
+
+          ...
+
+          '
+      - pattern: $R.$OP($V)
+      - metavariable-regex:
+          metavariable: $OP
+          regex: ^(create|write)$
+      - metavariable-regex:
+          metavariable: $M
+          regex: ^(?!_?(check|validate|ensure|refuse|assert|reject)_).*
+  - metavariable-comparison:
+      metavariable: $DD
+      comparison: str($DD) == str($D)
+  - pattern-not-inside:
+      patterns:
+      - pattern: '$S.$CHK($D, ...)
+
+          ...
+
+          '
+      - metavariable-regex:
+          metavariable: $CHK
+          regex: ^_?(check|validate|ensure|refuse|assert|reject)_.*
+  - pattern-not-inside: '$D = {$K: $X for $K, $X in $D.items() if $K in $W}
+
+      ...
+
+      '
+  - pattern-not-inside: '$D = {$K: $D[$K] for $K in $W}
+
+      ...
+
+      '
+  - pattern-not-inside: '$D = {$K: $D[$K] for $K in $W if $C}
+
+      ...
+
+      '
+  - pattern-not-inside: '$D = {$K: $D.get($K) for $K in $W}
+
+      ...
+
+      '
+  - pattern-not-inside: '$D = {$K: $D.get($K) for $K in $W if $C}
+
+      ...
+
+      '
+  - pattern-not-inside: "def $G(...):\n    ...\n    <... set($D) - $W ...>\n    ...\n"
+  - pattern-not-inside: "def $G(...):\n    ...\n    <... $D.keys() - $W ...>\n    ...\n"
+  - pattern-not-inside: "def $G(...):\n    ...\n    <... set($D.keys()) - $W ...>\n    ...\n"
+  - pattern-not-inside: "def $G(...):\n    ...\n    <... set($D).issubset($W) ...>\n    ...\n"
+  - pattern-not-inside: "def $G(...):\n    ...\n    <... any($K not in $W for $K in $D) ...>\n    ...\n"
+  - pattern-not-inside: "$R = io.$IO(...)\n...\n"
+  - pattern-not-inside: "with open(...) as $R:\n    ...\n"

@@ -47,6 +47,7 @@ repos:
         name: semgrep GitLab SAST rules EXPERIMENTAL checks (Won't affect CI status)!
         description: >-
           The same rules the semgrep-sast job of GitLab runs, so a finding shows up before the pipeline.
+          Plus the Odoo rules of .semgrep-odoo.yml.
         verbose: True  # it exits zero, so its output only shows when verbose
         types_or: [python, javascript, yaml]
         # The default exclusions of the GitLab job (spec, test, tests, tmp), plus the folders
@@ -57,6 +58,7 @@ repos:
         require_serial: true
         args:
           - --config=.config/.semgrep-gitlab-sast.yml
+          - --config=.config/.semgrep-odoo.yml
           - --metrics=off
           - --disable-version-check
           - --no-rewrite-rule-ids
