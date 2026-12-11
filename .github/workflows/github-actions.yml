@@ -63,22 +63,28 @@ jobs:
   test:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    # The prerelease Python is a heads-up, not a gate: a dependency that does not build on it
+    # yet must not turn the pull request red
+    continue-on-error: ${{ matrix.python == '3.16-dev' }}
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.11', '3.12', '3.13', '3.14']
+        python: ['3.11', '3.12', '3.13', '3.14', '3.x', '3.16-dev']
         os: [ubuntu-latest, windows-latest, macos-latest]
         tox_env: ['py-multi']
         include:
-          - python: '3.13'
+          - python: '3.x'
             os: ubuntu-latest
             tox_env: 'lint'
-          - python: '3.13'
+          - python: '3.x'
             os: ubuntu-latest
             tox_env: 'docs'
-          - python: '3.13'
+          - python: '3.x'
             os: ubuntu-latest
             tox_env: 'build'
+        exclude:
+          - python: '3.16-dev'  # waiting for wheels for cp316 in order to avoid compiling the Rust dependencies
+            os: windows-latest
 
     steps:
     - name: Set git to not change EoL
@@ -99,6 +105,10 @@ jobs:
         python-version: ${{ matrix.python }}
         architecture: 'x64'
         cache: 'pip'
+        allow-prereleases: true
+    - name: Enable pyo3 ABI3 forward compatibility (Python 3.16+)
+      if: startsWith(matrix.python, '3.16')
+      run: echo "PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1" >> $GITHUB_ENV
     - name: Install system dependencies (Linux only)
       if: runner.os == 'Linux'
       run: |
