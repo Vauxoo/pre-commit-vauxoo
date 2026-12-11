@@ -1,6 +1,5 @@
 [MESSAGES_CONTROL]
 enable=po-pretty-format,
-{%- if oca_hooks_matrix_value >= 20 %}
     prefer-readme-rst,
     xml-deprecated-qweb-directive-15,
     xml-deprecated-res-groups-category-id,
@@ -12,7 +11,6 @@ enable=po-pretty-format,
     xml-invisible-in-list-view,
     xml-redundant-module-name,
     xml-tag-position,
-{%- endif %}
 {%- if oca_hooks_disable_checks %}
 disable={{ ",\n    ".join(oca_hooks_disable_checks) }},
 {%- endif %}
