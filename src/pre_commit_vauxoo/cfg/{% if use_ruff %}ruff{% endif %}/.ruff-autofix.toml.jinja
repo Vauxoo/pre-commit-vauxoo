@@ -146,7 +146,7 @@ ignore = [
                                     # reason). It is the only one of those with an autofix, so the
                                     # "ALL" above would keep rewriting the translation terms even
                                     # though no level reports it
-    "triple-single-quotes",  # Reported from .ruff.toml (bad-docstring-quotes)
+    "unconventional-docstring-quotes",  # Reported from .ruff.toml (bad-docstring-quotes)
     "true-false-comparison",  # "var != True" is different than "not var"
     "type-alias-without-annotation",  # We are not using typing entirely yet
     "uncapitalized-environment-variables",  # It could generate issues and we are not using WIN
@@ -287,7 +287,7 @@ ignore = [
     # "multiple-spaces-before-keyword",  # already autofixed from black before
     # "multiple-spaces-before-operator",  # already autofixed from black before
     # "multiple-starts-ends-with",
-    # "mutable-argument-default",
+    # "mutable-parameter-default",
     # "mutable-fromkeys-value",
     # "native-literals",
     # "needless-bool",
@@ -377,12 +377,12 @@ ignore = [
     # "static-join-to-f-string",
     # "string-dot-format-extra-named-arguments",
     # "string-dot-format-extra-positional-arguments",
-    # "super-call-with-parameters",
+    # "redundant-super-arguments",
     # "super-without-brackets",
     # "superfluous-else-break",
     # "superfluous-else-continue",
     # "superfluous-else-raise",
-    # "superfluous-else-return",
+    # "unnecessary-else-after-return",
     # "suppressible-exception",
     # "surrounding-whitespace",  # docstring already autofixed from black before
     # "swap-with-temporary-variable",
@@ -397,7 +397,7 @@ ignore = [
     # "too-many-blank-lines",  # already autofixed from black before
     # "too-many-newlines-at-end-of-file",  # already autofixed from black before
     # "trailing-whitespace",  # already autofixed from black before
-    # "triple-single-quotes",  # docstring already autofixed from black before
+    # "unconventional-docstring-quotes",  # docstring already autofixed from black before
     # "typing-only-first-party-import",
     # "typing-only-standard-library-import",
     # "typing-only-third-party-import",

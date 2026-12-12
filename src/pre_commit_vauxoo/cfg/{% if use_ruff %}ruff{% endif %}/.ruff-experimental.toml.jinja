@@ -56,7 +56,7 @@ ignore = [
     # Reported from another level, so they are not repeated here (B102, B307, B704, B110, B101
     # and B311)
     "exec-builtin",  # mandatory from .ruff.toml
-    "suspicious-eval-usage",  # mandatory from .ruff.toml
+    "eval",  # mandatory from .ruff.toml
     "try-except-pass",  # mandatory from .ruff.toml, where it also replaces the deprecated
                         # ruff-odoo except-pass, which reported the same handler
     "unsafe-markup-use",  # mandatory from .ruff.toml

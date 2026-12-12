@@ -6,7 +6,7 @@ exclude_dirs:
 #   Odoo's team via inbox twitter is not convinced to repair them and the entire Odoo is raising these checks
 # B704: It is already enabled from .bandit-optional.yml
 # B102,B307: Migrated to ruff, they run as mandatory checks from .config/.ruff.toml
-#   (exec-builtin S102 and suspicious-eval-usage S307)
+#   (exec-builtin S102 and eval S307)
 skips:
   - B102
   - B307

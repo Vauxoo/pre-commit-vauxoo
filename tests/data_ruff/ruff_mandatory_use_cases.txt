@@ -60,17 +60,17 @@ def bare_except_use_case(value):
 
 
 def dangerous_default_use_case(items=[]):
-    # dangerous-default-value (pylint) -> mutable-argument-default (ruff B006)
+    # dangerous-default-value (pylint) -> mutable-parameter-default (ruff B006)
     return items
 
 
 def eval_use_case(expression):
-    # eval-used (pylint) -> suspicious-eval-usage (ruff S307)
+    # eval-used (pylint) -> eval (ruff S307)
     return eval(expression)
 
 
 def no_else_return_use_case(value):
-    # no-else-return (pylint) -> superfluous-else-return (ruff RET505)
+    # no-else-return (pylint) -> unnecessary-else-after-return (ruff RET505)
     if value:
         return 1
     else:
@@ -92,7 +92,7 @@ def in_dict_keys_use_case(key):
 
 class SuperUseCase:
     def __init__(self):
-        # super-with-arguments (pylint) -> super-call-with-parameters (ruff UP008)
+        # super-with-arguments (pylint) -> redundant-super-arguments (ruff UP008)
         super(SuperUseCase, self).__init__()
 
 
