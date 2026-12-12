@@ -18,7 +18,7 @@ project = "pre-commit-vauxoo"
 year = "2022"
 author = "Vauxoo"
 copyright = f"{year}, {author}"
-version = release = "8.3.36"
+version = release = "8.3.37"
 
 pygments_style = "trac"
 templates_path = ["."]
