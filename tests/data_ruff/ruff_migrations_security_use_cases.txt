@@ -25,7 +25,7 @@ def migrate(cr, version):
     # assert (S101): a migration script states what the database must look like before it goes
     # on, and it is never run with "python -O"
     assert version, "This script only runs on an upgrade"
-    # suspicious-eval-usage (S307) and exec-builtin (S102), both mandatory outside migrations/
+    # eval (S307) and exec-builtin (S102), both mandatory outside migrations/
     column = eval("'company_id'")
     exec("cr.execute('SELECT 1')")
     # try-except-pass (S110), and sql-injection on the query built from the column name

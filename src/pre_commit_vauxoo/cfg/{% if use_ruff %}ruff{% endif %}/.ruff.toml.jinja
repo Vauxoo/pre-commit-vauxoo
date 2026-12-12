@@ -104,7 +104,7 @@ select = [
     "misplaced-bare-raise",
     "missing-maxsplit-arg",  # use-maxsplit-arg
     "modified-iterating-set",
-    "mutable-argument-default",  # dangerous-default-value
+    "mutable-parameter-default",  # dangerous-default-value
     "named-expr-without-context",
     "nan-comparison",
     "needless-bool",  # simplifiable-if-statement
@@ -132,13 +132,13 @@ select = [
     "stop-iteration-return",
     "subprocess-popen-preexec-fn",
     "subprocess-run-without-check",  # subprocess-run-check
-    "super-call-with-parameters",  # super-with-arguments
+    "redundant-super-arguments",  # super-with-arguments
     "super-without-brackets",
     "superfluous-else-break",  # no-else-break
     "superfluous-else-continue",  # no-else-continue
     "superfluous-else-raise",  # no-else-raise
-    "superfluous-else-return",  # no-else-return
-    "suspicious-eval-usage",  # eval-used
+    "unnecessary-else-after-return",  # no-else-return
+    "eval",  # eval-used
     "swap-with-temporary-variable",  # consider-swap-variables
     "sys-exit-alias",  # consider-using-sys-exit
     "too-many-arguments",
@@ -232,7 +232,7 @@ select = [
     # now, so a single ruff-odoo hook reports the whole set)
     # ------------------------------------------------------------------------------------
     # flake8-bugbear replacement (they used to run from .config/.flake8-optional)
-    #  - unary-prefix-increment-decrement, mutable-argument-default, jump-statement-in-finally,
+    #  - unary-prefix-increment-decrement, mutable-parameter-default, jump-statement-in-finally,
     #    cached-instance-method, duplicate-try-block-exception and duplicate-value are already
     #    selected above
     #  - The bugbear B001 is covered by bare-except and B902 by invalid-first-argument-name-for-method
@@ -253,7 +253,7 @@ select = [
     "except-with-empty-tuple",
     "except-with-non-exception-classes",
     "f-string-docstring",
-    "function-call-in-default-argument",
+    "function-call-in-parameter-default",
     "get-attr-with-constant",
     "loop-iterator-mutation",
     "loop-variable-overrides-iterator",
@@ -303,7 +303,7 @@ select = [
     "multi-line-summary-first-line",  # docstring-first-line-empty
     "print",  # print-used
     "single-line-implicit-string-concatenation",  # implicit-str-concat
-    "triple-single-quotes",  # bad-docstring-quotes
+    "unconventional-docstring-quotes",  # bad-docstring-quotes
     "unicode-kind-prefix",  # redundant-u-string-prefix
     "unnecessary-collection-call",  # use-dict-literal and use-list-literal (a single check for
                                     # dict()/list()/tuple())
@@ -494,7 +494,7 @@ max-returns = 6
     # Same as the "exclude_dirs: tests" every .config/.bandit-*.yml used to carry, and as the
     # ignore the experimental configuration already applies: test code is never deployed, so
     # none of these are an attack surface there. Covers assert (S101), exec-builtin (S102),
-    # try-except-pass (S110), suspicious-eval-usage (S307),
+    # try-except-pass (S110), eval (S307),
     # suspicious-non-cryptographic-random-usage (S311), unsafe-markup-use (S704) and anything
     # added to the family later.
     "S",
