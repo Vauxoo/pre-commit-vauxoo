@@ -1506,7 +1506,7 @@ class TestPreCommitVauxoo:
         monkeypatch.setattr(pre_commit_vauxoo, "subprocess_call", stub_subprocess_call)
         monkeypatch.setattr(pre_commit_vauxoo, "copy_cfg_files", lambda *args, **kwargs: None)
         result = self.runner.invoke(main, argv)
-        run_commands = [command for command in commands if command[:2] == ["pre-commit", "run"]]
+        run_commands = [command for command in commands if command[1] == "run"]
         return result, run_commands
 
     def scope_files(self, run_command):
@@ -1587,6 +1587,24 @@ class TestPreCommitVauxoo:
         command = ["git", "commit", "--no-verify", "-m", "[FIX] module_example1: something"]
 
         assert pre_commit_vauxoo.format_command(command) == " ".join(command)
+
+    def test_pre_commit_of_the_same_environment(self, monkeypatch, tmp_path):
+        """The "pre-commit" installed next to the package is used, even if the PATH has another or none
+
+        pipx installs it in the environment of the package but doesn't add it to the PATH
+        """
+        self.git_commit_all()
+        pre_commit_bin = tmp_path / "pre-commit"
+        pre_commit_bin.touch()
+        monkeypatch.setattr(pre_commit_vauxoo.sys, "executable", str(tmp_path / "python"))
+        commands = []
+        monkeypatch.setattr(pre_commit_vauxoo, "subprocess_call", lambda command: commands.append(command) or 0)
+
+        result = self.runner.invoke(main, [])
+
+        assert not result.exit_code, "Exited with error %s - %s" % (result, result.output)
+        assert {command[1] for command in commands} == {"install-hooks", "run"}, "Some commands were not run"
+        assert {command[0] for command in commands} == {str(pre_commit_bin)}, "Another pre-commit was used"
 
     def test_scope_default_is_all(self, monkeypatch):
         """Running the command without a scope delegates the whole repository to pre-commit
