@@ -1836,6 +1836,55 @@ class TestPreCommitVauxoo:
         )
 
 
+class TestHooksType:
+    """The hooks types a run selects: 'PRECOMMIT_HOOKS_TYPE=${PRECOMMIT_HOOKS_TYPE},-optional' of the CI of the
+    projects must not select none of them when the variable is not set, a run that checks nothing ends green"""
+
+    @pytest.fixture(autouse=True)
+    def clean_cwd(self, tmp_path, monkeypatch):
+        # A repository of its own, not this one: its variables.sh exports PRECOMMIT_HOOKS_TYPE
+        subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+        monkeypatch.chdir(tmp_path)
+        monkeypatch.delenv("PRECOMMIT_HOOKS_TYPE", raising=False)
+
+    def selected(self, monkeypatch, value=None, args=()):
+        if value is not None:
+            monkeypatch.setenv("PRECOMMIT_HOOKS_TYPE", value)
+        ctx = main.make_context("pre-commit-vauxoo", ["--only-cp-cfg", *args])
+        return set(ctx.params["precommit_hooks_type"])
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            (None, {"mandatory", "optional", "experimental"}),
+            ("all", {"mandatory", "optional", "fix", "experimental"}),
+            ("all,-fix", {"mandatory", "optional", "experimental"}),
+            ("mandatory", {"mandatory"}),
+            ("all,-optional", {"mandatory", "fix", "experimental"}),
+            ("all,-optional,-fix,-experimental", {"mandatory"}),
+            # The CI line with the variable not set: the empty item is not a type and the removal is from the default
+            (",-optional", {"mandatory", "experimental"}),
+            ("-optional", {"mandatory", "experimental"}),
+            ("-optional,-experimental", {"mandatory"}),
+            # With the variable set the line keeps meaning what it said
+            ("all,-fix,-optional", {"mandatory", "experimental"}),
+            ("mandatory,-optional", {"mandatory"}),
+        ],
+    )
+    def test_the_types_a_value_selects(self, monkeypatch, value, expected):
+        assert self.selected(monkeypatch, value) == expected
+
+    def test_the_option_has_the_same_rules_as_the_variable(self, monkeypatch):
+        assert self.selected(monkeypatch, args=("-t", ",-optional")) == {"mandatory", "experimental"}
+
+    @pytest.mark.parametrize("value", ["mandatory,-mandatory", ",", "-mandatory,-optional,-experimental"])
+    def test_a_value_that_leaves_no_type_is_an_error_not_a_green_run(self, monkeypatch, value):
+        monkeypatch.setenv("PRECOMMIT_HOOKS_TYPE", value)
+        result = CliRunner().invoke(main, ["--only-cp-cfg"])
+        assert result.exit_code == 2, "Exited with %s - %s" % (result.exit_code, result.output)
+        assert "nothing would be checked" in result.output
+
+
 class TestVersionCheck:
     """Checks for the daily 'a newer version was released' warning"""
 
