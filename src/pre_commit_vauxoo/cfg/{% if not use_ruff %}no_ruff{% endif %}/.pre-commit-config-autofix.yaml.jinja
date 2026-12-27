@@ -42,6 +42,8 @@ repos:
           - --config=.config/.oca_hooks-autofix.cfg
           - --fix
       - id: oca-checks-odoo-module-fixit
+        # The comment at the top of an __init__.py is usually a commented-out import, not a header
+        exclude: (^|/)__init__\.py$
         args:
           - --config=.config/.oca_hooks-autofix.cfg
           - --fix

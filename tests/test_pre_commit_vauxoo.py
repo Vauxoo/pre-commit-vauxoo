@@ -849,6 +849,24 @@ class TestPreCommitVauxoo:
         # diff_module_autofix_expected_path.write_text(diff_output)  # Uncomment to update the diff files
         assert diff_output == diff_module_autofix_expected, "Autofixes applied different to expected"
 
+    def test_autofixes_keep_commented_import_in_init(self):
+        """A commented-out import at the top of an __init__.py survives the autofixes of every level
+
+        In an __init__.py the first comment is usually a commented-out import with its reason,
+        not a leftover license header, so the header-comments autofix must not delete it.
+        """
+        os.environ["PRECOMMIT_HOOKS_TYPE"] = "all"
+        os.environ["EXCLUDE_AUTOFIX"] = ""
+        self.runner.invoke(main, [])
+        init_file = Path(self.tmp_dir) / "module_autofix1" / "models" / "__init__.py"
+        content = init_file.read_text(encoding="utf-8")
+        assert "# TODO uncomment after module_x is migrated to NN.0" in content, (
+            f"The autofix deleted the comment of {init_file.name}:\n{content}"
+        )
+        assert "# from . import models_x" in content, (
+            f"The autofix deleted the commented-out import of {init_file.name}:\n{content}"
+        )
+
     def test_uninstallable(self, caplog):
         os.environ["PRECOMMIT_HOOKS_TYPE"] = "all"
         uninstallable_path = os.path.join(self.tmp_dir, "module_uninstallable")
