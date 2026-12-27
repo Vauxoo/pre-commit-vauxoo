@@ -334,6 +334,37 @@ Full --help command result:
 .. https://pre-commit-vauxoo.readthedocs.io/
 
 
+Translation catalogue check (vx-check-catalogues)
+=================================================
+
+The local hook ``vx-check-catalogues`` checks the translation catalogues of the repository with
+the rules of Odoo's own loader. It runs only when the project commits
+``.gitlab/i18n_lint.json``; without that file the project has not configured the check and the
+hook does not run (exit 0). A configured project blocks from the first run: findings exit 1 and an
+incomplete configuration (missing keys, empty languages, malformed JSON) is an input error that
+exits 2.
+
+The project keeps three standard files under ``.gitlab``:
+
+- ``i18n_lint.json``: ``languages`` (the languages the project requires; there is no default
+  language), ``i18n_extra`` (addons that load core terms from their ``i18n_extra`` catalogues) and
+  ``composed_only`` (the documented exceptions for keys only the production composition exports).
+- ``i18n_field_kinds.json``: the field kinds record read from the registry of a database where
+  Odoo installed the modules.
+- ``i18n_dependency_languages.json``: configuration of the optional dependency-language
+  diagnostic (``MAIN_APP`` repository and module, the first-party repositories and the external
+  modules). The repository name comes from this file and must agree with ``CI_PROJECT_NAME`` when
+  the CI sets it; no template answers file is needed.
+
+The module also exposes the checks directly for diagnostics and CI::
+
+    python3 -m pre_commit_vauxoo.hooks.check_catalogues catalogues --root <repo> [--require-language es]
+    python3 -m pre_commit_vauxoo.hooks.check_catalogues dependencies --root <repo> --scope transitive
+
+``--require-language`` adds a language the configuration must list, on top of the ones it
+declares. The ``dependencies`` diagnostic never blocks by itself until a project adopts it.
+
+
 AI Agents Integration
 =====================
 

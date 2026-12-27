@@ -1,0 +1,203 @@
+{
+ "header": {
+  "generated": [
+   "synthetic fixture for the catalogue lint tests"
+  ],
+  "odoo": "76809808d9536551bbe2988701b35a58ffe51729",
+  "inputs": {
+   "school/models/school.py": "23f90ce1830390c6f9bd9f28f0647c6d87c41ae80bcabdd4b7d10c77680d6b86",
+   "probes/probe_base/models/probe.py": "c4b0b13caa426e7fe040b0eae5fb88c7d0c0e3490f891bab0d48104d761e2fb0"
+  }
+ },
+ "fields": {
+  "ir.ui.view,arch_db": [
+   [
+    "base",
+    "model_terms"
+   ]
+  ],
+  "ir.model.fields,field_description": [
+   [
+    "base",
+    "model"
+   ]
+  ],
+  "ir.model,website_form_label": [
+   [
+    "website",
+    "model"
+   ]
+  ],
+  "ir.module.module,description": [
+   [
+    "base",
+    "model"
+   ]
+  ],
+  "ir.module.module,shortdesc": [
+   [
+    "base",
+    "model"
+   ]
+  ],
+  "ir.module.module,summary": [
+   [
+    "base",
+    "model"
+   ]
+  ],
+  "hr.job,description": [
+   [
+    "hr",
+    null
+   ],
+   [
+    "website_hr_recruitment",
+    "model_terms"
+   ]
+  ],
+  "product.product,name": [
+   [
+    "product",
+    null
+   ]
+  ],
+  "mail.template,body_html": [
+   [
+    "mail",
+    "model"
+   ],
+   [
+    "ai",
+    "model"
+   ]
+  ],
+  "school.grade,name": [
+   [
+    "school",
+    "model"
+   ]
+  ],
+  "catalogue.probe.caption,explicit": [
+   [
+    "catalogue_probe_base",
+    null
+   ]
+  ],
+  "catalogue.probe.caption,label": [
+   [
+    "catalogue_probe_base",
+    "model"
+   ]
+  ],
+  "catalogue.probe.caption,origin_label": [
+   [
+    "catalogue_probe_base",
+    null
+   ]
+  ],
+  "catalogue.probe.grade,name": [
+   [
+    "catalogue_probe_base",
+    "model"
+   ],
+   [
+    "catalogue_probe_override",
+    null
+   ]
+  ],
+  "catalogue.probe.title,control": [
+   [
+    "catalogue_probe_base",
+    "model"
+   ]
+  ],
+  "catalogue.probe.title,name": [
+   [
+    "catalogue_probe_base",
+    null
+   ],
+   [
+    "catalogue_probe_override",
+    "model"
+   ],
+   [
+    "catalogue_probe_relabel",
+    "model"
+   ]
+  ],
+  "catalogue.probe.title,summary": [
+   [
+    "catalogue_probe_base",
+    "model"
+   ],
+   [
+    "catalogue_probe_override",
+    "model"
+   ],
+   [
+    "catalogue_probe_relabel",
+    "model"
+   ]
+  ]
+ },
+ "targets": {
+  "catalogue.probe.caption,explicit": [
+   [
+    "catalogue_probe_base",
+    "catalogue.probe.caption,grade_id"
+   ],
+   [
+    "school",
+    "school.grade,name"
+   ]
+  ],
+  "catalogue.probe.caption,label": [
+   [
+    "catalogue_probe_base",
+    "catalogue.probe.caption,grade_id"
+   ],
+   [
+    "school",
+    "school.grade,name"
+   ]
+  ],
+  "catalogue.probe.caption,origin_label": [
+   [
+    "catalogue_probe_base",
+    "catalogue.probe.caption,origin_id"
+   ],
+   [
+    "catalogue_probe_base",
+    "catalogue.probe.origin,name"
+   ],
+   [
+    "catalogue_probe_override",
+    "catalogue.probe.origin,name"
+   ]
+  ]
+ },
+ "depends": {
+  "base": [],
+  "hr": [],
+  "product": [],
+  "website": [],
+  "website_hr_recruitment": [
+   "hr",
+   "website"
+  ],
+  "mail": [],
+  "ai": [],
+  "payment": [],
+  "school": [],
+  "catalogue_probe_base": [
+   "school"
+  ],
+  "catalogue_probe_override": [
+   "catalogue_probe_base"
+  ],
+  "catalogue_probe_relabel": [
+   "catalogue_probe_base"
+  ]
+ }
+}

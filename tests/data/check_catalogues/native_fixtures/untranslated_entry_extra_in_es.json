@@ -1,0 +1,54 @@
+{
+ "origin": "r6 differential (key rule on an entry Odoo does not load)",
+ "change": "An es.po entry absent from the .pot and without msgstr: Odoo loads nothing from it.",
+ "reference": "clean",
+ "expect": {
+  "rc": 1,
+  "findings": [
+   [
+    "KEY-EXTRA",
+    "es.po"
+   ]
+  ],
+  "policy": "TR-5 on an entry without msgstr, which Odoo does not load"
+ },
+ "files": {
+  "es.po": [
+   "# Translation of Odoo Server.",
+   "# This file contains the translation of the following modules:",
+   "# * probe",
+   "#",
+   "msgid \"\"",
+   "msgstr \"\"",
+   "\"Project-Id-Version: Odoo Server 20.0\\n\"",
+   "\"MIME-Version: 1.0\\n\"",
+   "\"Content-Type: text/plain; charset=UTF-8\\n\"",
+   "\"Content-Transfer-Encoding: 8bit\\n\"",
+   "\"Language: es\\n\"",
+   "",
+   "#. module: probe",
+   "#: model:ir.model.fields,field_description:probe.field_probe_line__display_name",
+   "#: model:ir.model.fields,field_description:probe.field_probe_record__display_name",
+   "msgid \"Display Name\"",
+   "msgstr \"Nombre mostrado\"",
+   "",
+   "#. module: probe",
+   "#. odoo-python",
+   "#: code:addons/probe/models/probe.py:0",
+   "#: model_terms:ir.ui.view,arch_db:probe.probe_record_form",
+   "msgid \"Monthly fee\"",
+   "msgstr \"Cuota mensual\"",
+   "",
+   "#. module: probe",
+   "#. odoo-javascript",
+   "#: code:addons/probe/static/src/probe.js:0",
+   "msgid \"Save\"",
+   "msgstr \"Guardar\"",
+   "",
+   "#. module: probe",
+   "#: model:ir.model.fields,field_description:probe.field_probe_line__name",
+   "msgid \"Only in Spanish\"",
+   "msgstr \"\""
+  ]
+ }
+}

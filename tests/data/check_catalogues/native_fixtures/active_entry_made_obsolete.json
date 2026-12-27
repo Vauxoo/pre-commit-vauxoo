@@ -1,0 +1,41 @@
+{
+ "origin": "native boundary",
+ "change": "An es.po entry made obsolete: the merge with the .pot revives it, a reader without the .pot does not see it.",
+ "reference": "clean",
+ "expect": {
+  "rc": 2,
+  "error": "which no entry of the catalogue gives",
+  "cause": "NATIVE-DIFF"
+ },
+ "files": {
+  "es.po": [
+   "# Translation of Odoo Server.",
+   "# This file contains the translation of the following modules:",
+   "# * probe",
+   "#",
+   "msgid \"\"",
+   "msgstr \"\"",
+   "\"Project-Id-Version: Odoo Server 20.0\\n\"",
+   "\"MIME-Version: 1.0\\n\"",
+   "\"Content-Type: text/plain; charset=UTF-8\\n\"",
+   "\"Content-Transfer-Encoding: 8bit\\n\"",
+   "\"Language: es\\n\"",
+   "",
+   "#~ msgid \"Display Name\"",
+   "#~ msgstr \"Nombre mostrado\"",
+   "",
+   "#. module: probe",
+   "#. odoo-python",
+   "#: code:addons/probe/models/probe.py:0",
+   "#: model_terms:ir.ui.view,arch_db:probe.probe_record_form",
+   "msgid \"Monthly fee\"",
+   "msgstr \"Cuota mensual\"",
+   "",
+   "#. module: probe",
+   "#. odoo-javascript",
+   "#: code:addons/probe/static/src/probe.js:0",
+   "msgid \"Save\"",
+   "msgstr \"Guardar\""
+  ]
+ }
+}
