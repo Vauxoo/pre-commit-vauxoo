@@ -1086,7 +1086,9 @@ def main(  # ruff: ignore[complex-structure]
         _logger.info("Only copied configuration files. Exiting now.")
         return
     _logger.info("Installing pre-commit hooks")
-    cmd = ["pre-commit", "install-hooks", "--color=always"]
+    # Not in the PATH with pipx, and "python -m" would import the repo's modules (e.g. Odoo's "calendar")
+    pre_commit_bin = resolve_console_script("pre-commit")
+    cmd = [pre_commit_bin, "install-hooks", "--color=always"]
     # Paths to the pre‑commit configuration files inside the hidden folder
     cfg_dir = os.path.join(repo_dirname, CFG_SUBFOLDER)
     pre_commit_cfg_mandatory = os.path.join(cfg_dir, ".pre-commit-config.yaml")
@@ -1100,7 +1102,7 @@ def main(  # ruff: ignore[complex-structure]
         subprocess_call(cmd + ["-c", pre_commit_cfg_autofix])
 
     status = 0
-    cmd = ["pre-commit", "run", "--color=always"]
+    cmd = [pre_commit_bin, "run", "--color=always"]
     custom_paths = bool(paths) and paths != (".",)
     if custom_paths and scope != SCOPE_ALL:
         _logger.warning(
