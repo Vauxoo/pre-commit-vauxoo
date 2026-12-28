@@ -30,7 +30,8 @@ repos:
   # Every optional hook was converged into .pre-commit-config.yaml: the checks it used to run
   # are reported by the mandatory ruff-odoo, flake8 and pylint hooks now, and the oca-checks,
   # doc8 and commit-log hooks moved there as they were. Only the EXPERIMENTAL checks keep a
-  # level that does not affect the build status, which is what this configuration runs
+  # level that does not affect the build status, which is what this configuration runs, along
+  # with the name of the branch: it is not a finding of the code
   - repo: https://github.com/Vauxoo/ruff-odoo-pre-commit
     rev: 0.17.7.43{# b2v-ruff #}
     hooks:
@@ -79,3 +80,13 @@ repos:
           - eslint-plugin-security@4.2.1
         args:
           - --config=.config/.eslintrc-security.config.mjs
+  # The last one, so its message is next to the summary
+  - repo: local
+    hooks:
+      - id: vx-check-branch
+        name: branch name against VERSION of variables.sh (Won't affect CI status)!
+        description: Validate the branch is named NN.0 or NN.0-feature-user, NN.0 being the VERSION of variables.sh.
+        entry: vx-check-branch
+        language: system
+        pass_filenames: false
+        always_run: true

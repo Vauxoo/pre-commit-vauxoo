@@ -759,6 +759,18 @@ def resolve_console_script(script_name):
     return shutil.which(script_name) or script_name
 
 
+def add_scripts_to_path():
+    """Let pre-commit find the "vx-check-*" scripts installed next to this package
+
+    The git hook calls this command by its absolute path, so the virtualenv is not always
+    active. The directory goes last to not change what the PATH already resolves
+    """
+    scripts_dir = str(pathlib.Path(sys.executable).parent)
+    paths = os.environ.get("PATH", "").split(os.pathsep)
+    if scripts_dir not in paths:
+        os.environ["PATH"] = os.pathsep.join([*paths, scripts_dir])
+
+
 def git_status(repo_dirname):
     """The entries of "git status --porcelain" as (index status, worktree status, paths)
 
@@ -1088,6 +1100,7 @@ def main(  # ruff: ignore[complex-structure]
     _logger.info("Installing pre-commit hooks")
     # Not in the PATH with pipx, and "python -m" would import the repo's modules (e.g. Odoo's "calendar")
     pre_commit_bin = resolve_console_script("pre-commit")
+    add_scripts_to_path()
     cmd = [pre_commit_bin, "install-hooks", "--color=always"]
     # Paths to the pre‑commit configuration files inside the hidden folder
     cfg_dir = os.path.join(repo_dirname, CFG_SUBFOLDER)

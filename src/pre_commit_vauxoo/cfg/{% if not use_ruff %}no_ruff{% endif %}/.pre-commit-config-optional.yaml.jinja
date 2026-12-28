@@ -139,3 +139,13 @@ repos:
 {%- if pylint_matrix_value >= 20 %}
           - --jobs=3
 {%- endif %}
+  # The last one, so its message is next to the summary
+  - repo: local
+    hooks:
+      - id: vx-check-branch
+        name: branch name against VERSION of variables.sh (Won't affect CI status)!
+        description: Validate the branch is named NN.0 or NN.0-feature-user, NN.0 being the VERSION of variables.sh.
+        entry: vx-check-branch
+        language: system
+        pass_filenames: false
+        always_run: true
