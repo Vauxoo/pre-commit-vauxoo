@@ -91,6 +91,9 @@ class CSVChoice(click.Choice):
         # case_sensitive parameter is not compatible with click 6.6
         # So we can do it manually here since that we are transforming it
         for v in strcsv2tuple(value, lower=True):
+            if not v:
+                # "${VAR},-optional" with VAR unset: the empty item is not a choice
+                continue
             values += (super().convert(v, param, ctx),)
         return values
 
@@ -168,9 +171,15 @@ def precommit_hooks_type_callback(ctx, param, value):
     """If value is 'all' so all the option will be assigned
     If value has prefix '-' so that option will be removed
     value = 'all,-fix' will return 'mandatory,optional,experimental'
+
+    Empty items are ignored, so 'PRECOMMIT_HOOKS_TYPE=${PRECOMMIT_HOOKS_TYPE},-optional' with the variable
+    unset is '-optional'. A value with only removals removes them from the default ('all,-fix'): before,
+    it selected no hooks at all and the run ended green having checked nothing. A value that leaves no hooks
+    type is an error for the same reason.
     """
-    values = merge_tuples(ctx, param, value)
-    values = set(values)
+    values = {v for v in merge_tuples(ctx, param, value) if v}
+    if values and all(v.startswith("-") for v in values):
+        values |= {v for v in merge_tuples(ctx, param, param.default) if v}
     all_values = {i for i in param.type.choices if not i.startswith("-") and i != "all"}
     if "all" in values:
         values -= {"all"}
@@ -178,6 +187,14 @@ def precommit_hooks_type_callback(ctx, param, value):
     for v in values.copy():
         if v.startswith("-"):
             values -= {v, v[1:]}
+    if not values:
+        raise click.BadParameter(
+            "no hooks type is left to run, so nothing would be checked: %r. "
+            "Use 'all', 'mandatory', 'optional', 'fix' or 'experimental', and '-<type>' to remove one."
+            % (",".join(merge_tuples(ctx, param, value)),),
+            ctx=ctx,
+            param=param,
+        )
     return tuple(values)
 
 
