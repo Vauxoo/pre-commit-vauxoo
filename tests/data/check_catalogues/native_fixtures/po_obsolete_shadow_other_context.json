@@ -1,0 +1,46 @@
+{
+ "origin": "r5 finding 1 (control: polib's key includes msgctxt)",
+ "change": "An obsolete entry of the same msgid under a context appended to es.po: another key, not merged.",
+ "reference": "clean",
+ "expect": {
+  "rc": 0
+ },
+ "files": {
+  "es.po": [
+   "# Translation of Odoo Server.",
+   "# This file contains the translation of the following modules:",
+   "# * probe",
+   "#",
+   "msgid \"\"",
+   "msgstr \"\"",
+   "\"Project-Id-Version: Odoo Server 20.0\\n\"",
+   "\"MIME-Version: 1.0\\n\"",
+   "\"Content-Type: text/plain; charset=UTF-8\\n\"",
+   "\"Content-Transfer-Encoding: 8bit\\n\"",
+   "\"Language: es\\n\"",
+   "",
+   "#. module: probe",
+   "#: model:ir.model.fields,field_description:probe.field_probe_line__display_name",
+   "#: model:ir.model.fields,field_description:probe.field_probe_record__display_name",
+   "msgid \"Display Name\"",
+   "msgstr \"Nombre mostrado\"",
+   "",
+   "#. module: probe",
+   "#. odoo-python",
+   "#: code:addons/probe/models/probe.py:0",
+   "#: model_terms:ir.ui.view,arch_db:probe.probe_record_form",
+   "msgid \"Monthly fee\"",
+   "msgstr \"Cuota mensual\"",
+   "",
+   "#. module: probe",
+   "#. odoo-javascript",
+   "#: code:addons/probe/static/src/probe.js:0",
+   "msgid \"Save\"",
+   "msgstr \"Guardar\"",
+   "",
+   "#~ msgctxt \"Old\"",
+   "#~ msgid \"Display Name\"",
+   "#~ msgstr \"Valor obsoleto\""
+  ]
+ }
+}

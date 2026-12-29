@@ -1,0 +1,30 @@
+{
+ "origin": "r7 (review of r6)",
+ "change": "An es_CR.po translates Monthly fee otherwise: the module load of es_CR (es, es_419, es_CR) keeps its value.",
+ "reference": "clean",
+ "expect": {
+  "rc": 0
+ },
+ "files": {
+  "es_CR.po": [
+   "# Translation of Odoo Server.",
+   "# This file contains the translation of the following modules:",
+   "# * probe",
+   "#",
+   "msgid \"\"",
+   "msgstr \"\"",
+   "\"Project-Id-Version: Odoo Server 20.0\\n\"",
+   "\"MIME-Version: 1.0\\n\"",
+   "\"Content-Type: text/plain; charset=UTF-8\\n\"",
+   "\"Content-Transfer-Encoding: 8bit\\n\"",
+   "\"Language: es_CR\\n\"",
+   "",
+   "#. module: probe",
+   "#. odoo-python",
+   "#: code:addons/probe/models/probe.py:0",
+   "#: model_terms:ir.ui.view,arch_db:probe.probe_record_form",
+   "msgid \"Monthly fee\"",
+   "msgstr \"Cuota mensual CR\""
+  ]
+ }
+}

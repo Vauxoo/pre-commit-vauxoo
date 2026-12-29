@@ -97,6 +97,7 @@ setup(
             "vx-check-branch = pre_commit_vauxoo.hooks.check_branch:main",
             "vx-check-commit-log = pre_commit_vauxoo.hooks.check_commit_msg:main_git_log",
             "vx-check-deactivate = pre_commit_vauxoo.hooks.check_deactivate_jinja:main",
+            "vx-check-catalogues = pre_commit_vauxoo.hooks.check_catalogues:hook_main",
         ]
     },
 )

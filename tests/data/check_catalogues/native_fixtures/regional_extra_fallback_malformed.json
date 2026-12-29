@@ -1,0 +1,30 @@
+{
+ "origin": "r7 (review of r6)",
+ "change": "The same malformed es_419.po in i18n_extra.",
+ "reference": "clean",
+ "expect": {
+  "rc": 2,
+  "cause": "READER",
+  "error": "malformed occurrence 'code:addons/probe/README.rst:bad'"
+ },
+ "files": {
+  "i18n_extra/es_419.po": [
+   "# Translation of Odoo Server.",
+   "# This file contains the translation of the following modules:",
+   "# * probe",
+   "#",
+   "msgid \"\"",
+   "msgstr \"\"",
+   "\"Project-Id-Version: Odoo Server 20.0\\n\"",
+   "\"MIME-Version: 1.0\\n\"",
+   "\"Content-Type: text/plain; charset=UTF-8\\n\"",
+   "\"Content-Transfer-Encoding: 8bit\\n\"",
+   "\"Language: es_419\\n\"",
+   "",
+   "#. module: probe",
+   "#: code:addons/probe/README.rst:bad",
+   "msgid \"Log in\"",
+   "msgstr \"Entrada regional\""
+  ]
+ }
+}

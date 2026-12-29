@@ -1,0 +1,61 @@
+{
+ "origin": "r6 differential (control)",
+ "change": "i18n_extra/es.po gives a destination of i18n/es.po the same msgstr.",
+ "reference": "extra_repeats_i18n_value",
+ "expect": {
+  "rc": 0
+ },
+ "files": {
+  "i18n_extra/es.po": [
+   "# Translation of Odoo Server.",
+   "# This file contains the translation of the following modules:",
+   "# * probe",
+   "#",
+   "msgid \"\"",
+   "msgstr \"\"",
+   "\"Project-Id-Version: Odoo Server 20.0\\n\"",
+   "\"MIME-Version: 1.0\\n\"",
+   "\"Content-Type: text/plain; charset=UTF-8\\n\"",
+   "\"Content-Transfer-Encoding: 8bit\\n\"",
+   "\"Language: es\\n\"",
+   "",
+   "#. module: website",
+   "#: model_terms:ir.ui.view,arch_db:website.layout",
+   "msgid \"Search...\"",
+   "msgstr \"Buscar...\"",
+   "",
+   "#. module: website_blog",
+   "#: model_terms:ir.ui.view,arch_db:website_blog.blogs_nav",
+   "msgid \"Blog navigation\"",
+   "msgstr \"Navegación del blog\"",
+   "",
+   "#. module: probe",
+   "#: model_terms:ir.ui.view,arch_db:probe.probe_record_form",
+   "msgid \"Monthly fee\"",
+   "msgstr \"Cuota mensual\""
+  ],
+  "i18n_extra/fr.po": [
+   "# Translation of Odoo Server.",
+   "# This file contains the translation of the following modules:",
+   "# * probe",
+   "#",
+   "msgid \"\"",
+   "msgstr \"\"",
+   "\"Project-Id-Version: Odoo Server 20.0\\n\"",
+   "\"MIME-Version: 1.0\\n\"",
+   "\"Content-Type: text/plain; charset=UTF-8\\n\"",
+   "\"Content-Transfer-Encoding: 8bit\\n\"",
+   "\"Language: fr\\n\"",
+   "",
+   "#. module: website",
+   "#: model_terms:ir.ui.view,arch_db:website.layout",
+   "msgid \"Search...\"",
+   "msgstr \"Rechercher...\"",
+   "",
+   "#. module: website_blog",
+   "#: model_terms:ir.ui.view,arch_db:website_blog.blogs_nav",
+   "msgid \"Blog navigation\"",
+   "msgstr \"Navigation du blog\""
+  ]
+ }
+}

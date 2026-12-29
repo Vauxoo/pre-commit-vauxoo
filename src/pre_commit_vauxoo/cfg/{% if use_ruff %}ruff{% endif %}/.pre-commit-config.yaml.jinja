@@ -91,6 +91,14 @@ repos:
         language: python
         types: [text]
         files: (^deactivate\.jinja$|/data/neutralize\.sql$)
+      - id: vx-check-catalogues
+        name: translation catalogue lint
+        description: Check the project's translation catalogues with Odoo's own reader rules; it runs only with .gitlab/i18n_lint.json.
+        entry: vx-check-catalogues
+        args: []
+        language: python
+        pass_filenames: false
+        always_run: true
 #      - id: vx-check-commit-log
 #        name: commit message range check
 #        description: Validate commit messages from VERSION..HEAD using the Odoo/Vauxoo structure.
