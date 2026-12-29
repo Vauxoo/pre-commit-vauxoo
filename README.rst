@@ -139,6 +139,18 @@ The checks are the ones ruff-odoo and the OCA hooks report, the tools that name 
 they fixed. A tool that only reformats, e.g. the formatters, is named by itself and
 linked to its own documentation.
 
+The optional checks include ``vx-check-branch``: the branch has to be named after the
+``VERSION`` of ``variables.sh``, e.g. ``18.0`` or ``18.0-feature-user``. It does not affect
+the exit code, unless ``--fail-optional`` is set, and it is skipped in a CI, on a detached
+``HEAD``, and when ``VERSION`` is missing or is not like ``18.0`` (e.g. ``saas-19.4``).
+
+It checks the name git is configured to push the branch with (``push.default`` and the
+refspecs of the remote) or else the local one, so it can not know about a
+``git push origin local:other``. Only the pre-push stage of pre-commit does. ``--install``
+does not install it, but the check uses its ``PRE_COMMIT_REMOTE_BRANCH`` when it is there,
+and then a wrong name stops the push.
+Run ``SKIP=vx-check-branch pre-commit-vauxoo`` to skip the check.
+
 Full --help command result:
 
 ::
